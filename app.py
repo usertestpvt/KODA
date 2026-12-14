@@ -1,6 +1,6 @@
 from flask import Flask, render_template, request, jsonify
 from pathlib import Path
-import json, re
+import json, re, os
 
 app = Flask(__name__)
 DATA_DIR = Path("projects")
@@ -41,4 +41,4 @@ def load_project(name):
     return jsonify(json.loads(path.read_text(encoding="utf-8")))
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(host="0.0.0.0", port=int(os.environ.get("PORT", 5000)), debug=False)
