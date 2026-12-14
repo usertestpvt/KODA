@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KODA — Create Without Limits</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="mark">K</span><div><strong>KODA</strong><small>BY AKSHAY TECHNOLOGIES</small></div></div>
+  <input id="projectName" class="project-name" value="Untitled Design" aria-label="Project name">
+  <div class="top-actions"><button id="undoBtn" class="ghost">↶</button><button id="redoBtn" class="ghost">↷</button><button id="saveBtn" class="secondary">Save</button><button id="exportBtn" class="primary">Download PNG</button></div>
+</header>
+<main class="workspace">
+  <aside class="sidebar">
+    <div class="side-title">DESIGN TOOLS</div>
+    <button class="tool active" data-panel="design">＋ Create</button><button class="tool" data-panel="text">T Text</button><button class="tool" data-panel="elements">◇ Elements</button><button class="tool" data-panel="uploads">⇧ Uploads</button>
+    <div class="panel" id="designPanel"><h3>Canvas size</h3>
+      <label>Width <input id="canvasWidth" type="number" value="1080" min="100" max="3000"></label>
+      <label>Height <input id="canvasHeight" type="number" value="1080" min="100" max="3000"></label>
+      <button id="applySize" class="secondary full">Apply size</button><p class="hint">Start with a square design, or enter your own dimensions.</p>
+      <hr><h3>Quick sizes</h3><button class="preset" data-w="1280" data-h="720">YouTube Thumbnail</button><button class="preset" data-w="1080" data-h="1920">Instagram Story</button><button class="preset" data-w="1080" data-h="1080">Instagram Post</button><button class="preset" data-w="2480" data-h="3508">A4 Portrait</button>
+    </div>
+    <div class="panel hidden" id="textPanel"><h3>Text</h3><button id="addHeading" class="primary full">Add heading</button><button id="addBody" class="secondary full">Add body text</button><p class="hint">Select text on the canvas to edit its colour and content.</p></div>
+    <div class="panel hidden" id="elementsPanel"><h3>Elements</h3><button id="addRect" class="secondary full">＋ Rectangle</button><button id="addCircle" class="secondary full">＋ Circle</button><p class="hint">Drag objects on the canvas. Use the corner handle to resize.</p></div>
+    <div class="panel hidden" id="uploadsPanel"><h3>Upload image</h3><label class="upload-box">Choose an image<input id="imageUpload" type="file" accept="image/png,image/jpeg,image/webp"></label><p class="hint">Supported formats: PNG, JPG and WEBP.</p></div>
+  </aside>
+  <section class="stage"><div class="stage-head"><span>PAGE 1</span><span id="canvasInfo">1080 × 1080 px</span></div><div class="canvas-wrap"><canvas id="designCanvas" width="1080" height="1080"></canvas></div><div class="stage-foot"><span id="status">Ready to create</span><span>KODA STUDIO</span></div></section>
+  <aside class="properties"><h3>Properties</h3><div id="emptyProps" class="hint">Select an object on the canvas to edit its properties.</div>
+    <div id="objectProps" class="hidden"><label>Text / name <input id="objectText" type="text"></label><label>Fill colour <input id="objectColor" type="color" value="#00c8f0"></label><label>Font size <input id="fontSize" type="number" min="8" max="240" value="64"></label><label>Opacity <input id="objectOpacity" type="range" min="0" max="1" step=".05" value="1"></label><button id="deleteObject" class="danger full">Delete object</button></div>
+    <hr><h3>Layers</h3><div id="layers" class="layers"><span class="hint">No objects yet</span></div>
+  </aside>
+</main>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body></html>
