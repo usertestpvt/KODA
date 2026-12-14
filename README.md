@@ -1,36 +1,33 @@
-# KODA — by Akshay Technologies
+# KODA — Create Without Limits
 
-A runnable first MVP of the KODA browser-based design studio.
+**KODA** is a browser-based design studio by **Akshay Technologies**.
 
-## Features in this starter
-- Add and edit text
-- Add rectangles and circles
-- Upload images
-- Select, move, resize and delete objects
-- Change selected object colour
-- Undo / redo
-- Save and load projects through a local Python Flask backend
-- Export the canvas as PNG
-- Custom canvas dimensions
+## Starter MVP
+
+The downloadable starter currently provides:
+- Canvas design workspace
+- Add text, rectangles, circles, and image uploads
+- Select, move, resize, edit, and delete objects
+- Layers, undo, and redo
+- Custom canvas dimensions and presets
+- Local project save/load through a Flask API
+- PNG export
 
 ## Run on Windows 11
 
-1. Install Python 3.11 or newer.
-2. Extract this folder.
-3. Open Command Prompt inside the `KODA` folder.
-4. Run:
+Extract the KODA starter ZIP, open Command Prompt inside the folder containing `app.py`, then run:
 
-```bash
+```bat
 py -m venv .venv
 .venv\Scripts\activate
 pip install -r requirements.txt
 py app.py
 ```
 
-5. Open http://127.0.0.1:5000
+Open http://127.0.0.1:5000
 
-## Notes
-This is the functional foundation, not the complete commercial Canva-scale product.
-Projects are stored locally in the `projects` folder. Before public deployment, add authentication,
-CSRF protection, upload limits, persistent cloud storage, database migrations, production server
-configuration, and permission checks. Do not expose the Flask development server to the public internet.
+## Project status
+
+This is an early MVP, not a production-ready Canva-scale service. Authentication, cloud storage, collaboration, billing, and production security still need to be implemented.
+
+**Tagline:** CREATE WITHOUT LIMITS.
